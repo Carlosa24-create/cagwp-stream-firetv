@@ -520,7 +520,7 @@
       else if (key === '__NUEVOS__') ok = !!it.isnew;
       else if (key.substring(0, 4) === 'SEC:') ok = (CG.secOfCat(it.cat) === key.substring(4));
       else ok = (it.cat === key);
-      if (ok && S.items.length < 500) S.items.push(it);
+      if (ok && S.items.length < 10000) S.items.push(it);
     }
     var titles = { live: 'TV EN VIVO', movies: 'PELÍCULAS', series: 'SERIES', favorites: 'FAVORITOS', history: 'CATCH UP / VISTOS' };
     var t = 'Resultados: ' + S.query;
@@ -670,7 +670,7 @@
     if (!S.statusL) return;
     var a = S.lastUpdate; if (S.loading) a = 'Actualizando...';
     var nv = S.newCount > 0 ? '   •   Nuevos: ' + S.newCount : '';
-    setText(S.statusL, 'Conectado   •   Canales: ' + S.channels.length + nv + '   •   Actualizado: ' + a);
+    setText(S.statusL, 'Conectado   •   Canales: ' + S.channels.length + nv + '   •   Actualizado: ' + a + (S.totL ? '   •   Listas: ' + S.okL + '/' + S.totL : ''));
   };
   CG.onClock = function () { setText(S.clock, CG.clockText(true)); };
   CG.setZone = function (z) {

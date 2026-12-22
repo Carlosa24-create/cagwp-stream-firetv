@@ -31,12 +31,7 @@
       S.trkIdx = i; CG.paintRows(S.trkRows, i, true); CG.onKey('OK');
       return;
     }
-    if (S.zone === 'player') {
-      if (!CG.vis(S.ctlG)) { CG.showCtl(); return; }
-      for (i = 0; i < 4; i++) if (inside(p, 60 + i * 455, 965, 435, 70)) { S.ctlIdx = i; CG.onKey('OK'); return; }
-      CG.show(S.ctlG, false);
-      return;
-    }
+    if (S.zone === 'player') { CG.toggleBar(); return; }
     // barra superior
     for (i = 0; i < S.tabs.length; i++) {
       if (inside(p, 308 + i * 152, 30, 150, 68)) {

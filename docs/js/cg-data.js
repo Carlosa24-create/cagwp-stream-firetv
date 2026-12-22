@@ -23,7 +23,7 @@
   CG.publicSources = function () {
     var b = 'https://iptv-org.github.io/iptv/';
     return [b + 'categories/sports.m3u', b + 'categories/news.m3u', b + 'categories/music.m3u', b + 'categories/movies.m3u',
-      b + 'countries/mx.m3u', b + 'countries/co.m3u', b + 'countries/ar.m3u', b + 'countries/cu.m3u', b + 'languages/spa.m3u'];
+      b + 'countries/mx.m3u', b + 'countries/co.m3u', b + 'countries/ar.m3u', b + 'countries/cu.m3u', b + 'languages/spa.m3u', b + 'countries/us.m3u', b + 'countries/es.m3u'];
   };
 
   // ---------------------------------------------------------- clasificación
@@ -169,6 +169,7 @@
   CG.startFetch = function () {
     if (S.loading) return;
     S.loading = true;
+    S.okL = 0; S.totL = 0;
     CG.refreshStatus();
     var rules = CG.catRules();
     var cache = CG.loadCache();
@@ -198,6 +199,7 @@
       var q = queue[qi];
       if (q.pub && merged.length >= 6000) { step(qi + 1, builtinDone); return; }
       CG.downloadText(q.u, function (t) {
+        S.totL++; if (t) S.okL++;
         if (t) {
           CG.parseM3U(t, rules, merged, seen2, cmap, hadCache);
           if (q.pub) CG.setAll(CG.combine(merged, cache, seen2));

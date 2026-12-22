@@ -47,7 +47,7 @@
   }
   function get(url, cb) {
     var x = new XMLHttpRequest();
-    x.open('GET', url); x.timeout = 20000;
+    x.open('GET', url); x.timeout = 180000;
     x.onload = function () { cb(x.status === 200 || x.status === 0 ? x.responseText : ''); };
     x.onerror = x.ontimeout = function () { cb(''); };
     x.send();
