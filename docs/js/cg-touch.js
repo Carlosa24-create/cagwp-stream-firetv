@@ -5,7 +5,7 @@
 
   function pt(t) {
     var L = CG.scale || { s: 1, ox: 0, oy: 0 };
-    return { x: (t.clientX - L.ox) / L.s, y: (t.clientY - L.oy) / L.s };
+    return { x: (t.clientX - L.ox) / L.s, y: (t.clientY - L.oy) / (L.sy || L.s) };
   }
   function inside(p, x, y, w, h) { return p.x >= x && p.x < x + w && p.y >= y && p.y < y + h; }
   function row(p, x, y, w, h, gap, n) {
