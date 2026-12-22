@@ -1,0 +1,19 @@
+SISTEMA DE SKINS - CAGWP STREAM
+================================
+Una skin es un archivo .json. No hace falta tocar el codigo de la app.
+
+CAMPOS (todos opcionales salvo "name"):
+  name             Nombre que se muestra en Ajustes > SKINS
+  background       Fondo general (1920x1080 jpg/png). URL https:// o nombre de archivo de esta carpeta
+  backgroundLists  Fondo de TV en vivo, peliculas, series y listas (si se omite se usa background)
+  accent           Color de acento "#RRGGBB"
+  panel            0=Oscuro 1=Azul 2=Violeta 3=Cristal
+  cards            live, movies, series, catchup, guide, lists -> imagenes PNG
+                   tamanos: live 639x420, lists 1780x105, el resto 555x205
+
+FORMAS DE AGREGAR UNA SKIN
+1) Desde la app: Ajustes > SKINS > "Importar skin por URL" (enlace directo al .json),
+   o "Importar skin pegando codigo" (pega el JSON), o "Crear skin con mi apariencia actual".
+2) Incluida en la app (para futuras versiones): copia el .json y sus imagenes en la carpeta skins/
+   y anade el nombre del archivo en skins/index.json. Aparece sola en Ajustes > SKINS.
+Las skins instaladas por el usuario se guardan en el Roku (maximo 8) y se pueden eliminar desde la app.

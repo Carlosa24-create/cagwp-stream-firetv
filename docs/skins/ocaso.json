@@ -1,0 +1,16 @@
+{
+  "name": "Ocaso",
+  "author": "CAGWP",
+  "background": "ocaso_bg.jpg",
+  "backgroundLists": "ocaso_bg.jpg",
+  "accent": "#F59E0B",
+  "panel": 2,
+  "cards": {
+    "live": "pkg:/images/card_live_col.png",
+    "movies": "pkg:/images/card_movies_col.png",
+    "series": "pkg:/images/card_series_col.png",
+    "catchup": "pkg:/images/card_catchup_col.png",
+    "guide": "pkg:/images/card_guide_col.png",
+    "lists": "pkg:/images/card_lists_col.png"
+  }
+}
