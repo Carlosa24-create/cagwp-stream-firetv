@@ -1,0 +1,16 @@
+{
+  "name": "Aurora",
+  "author": "CAGWP",
+  "background": "pkg:/images/bg_green.jpg",
+  "backgroundLists": "pkg:/images/bg_green.jpg",
+  "accent": "#22C55E",
+  "panel": 0,
+  "cards": {
+    "live": "pkg:/images/card_live_neon.png",
+    "movies": "pkg:/images/card_movies_neon.png",
+    "series": "pkg:/images/card_series_neon.png",
+    "catchup": "pkg:/images/card_catchup_neon.png",
+    "guide": "pkg:/images/card_guide_neon.png",
+    "lists": "pkg:/images/card_lists_neon.png"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Mi skin",
+  "author": "Tu nombre",
+  "background": "https://tu-sitio.com/fondo.jpg",
+  "backgroundLists": "https://tu-sitio.com/fondo_listas.jpg",
+  "accent": "#FF3B5C",
+  "panel": 0,
+  "cards": {
+    "live": "https://tu-sitio.com/live.png",
+    "movies": "https://tu-sitio.com/movies.png",
+    "series": "https://tu-sitio.com/series.png",
+    "catchup": "https://tu-sitio.com/catchup.png",
+    "guide": "https://tu-sitio.com/guide.png",
+    "lists": "https://tu-sitio.com/lists.png"
+  }
+}

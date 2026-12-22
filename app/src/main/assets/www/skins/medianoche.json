@@ -1,0 +1,16 @@
+{
+  "name": "Medianoche",
+  "author": "CAGWP",
+  "background": "pkg:/images/bg_black.jpg",
+  "backgroundLists": "pkg:/images/bg_black.jpg",
+  "accent": "#A855F7",
+  "panel": 3,
+  "cards": {
+    "live": "pkg:/images/card_live_glass.png",
+    "movies": "pkg:/images/card_movies_glass.png",
+    "series": "pkg:/images/card_series_glass.png",
+    "catchup": "pkg:/images/card_catchup_glass.png",
+    "guide": "pkg:/images/card_guide_glass.png",
+    "lists": "pkg:/images/card_lists_glass.png"
+  }
+}
