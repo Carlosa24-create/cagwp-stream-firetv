@@ -76,7 +76,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   S.setIdx = 9; key('OK'); ok(S.cfg.bg === 4 && JSON.parse(w.localStorage.getItem('cagwp_cfg')).bg === 4, 'aplicar y guardar persiste');
   S.setIdx = 10; key('OK'); ok(S.cfg.bg === 0, 'recuperar ajustes anteriores');
   key('up'); S.setIdx = 0; S.setIdx = 8; key('OK'); ok(S.setPage === 'skins', 'abre SKINS');
-  ok(S.builtin.length === 3, 'skins incluidas: ' + S.builtin.length);
+  ok(S.builtin.length === 6, 'skins incluidas: ' + S.builtin.length);
   prompts.push('https://x.com/skin.json'); S.setIdx = 1; key('OK'); await wait(20); ok(S.userSkins.length === 1 && S.userSkins[0].name === 'Remota', 'importar skin por URL');
   prompts.push('Mi diseño'); S.setIdx = 3; key('OK'); ok(S.userSkins.length === 2, 'crear skin propia');
   S.pend.skin = S.skins.length - 1; S.setIdx = 4; key('OK'); ok(S.userSkins.length === 1, 'eliminar skin personalizada');

@@ -4,7 +4,9 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.text.InputType
 import android.view.Gravity
 import android.view.KeyEvent
@@ -40,6 +42,9 @@ import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.MessageDigest
+import javax.crypto.Mac
+import javax.crypto.spec.SecretKeySpec
 
 /**
  * CAGWP STREAM para Fire TV / Android TV.
@@ -63,6 +68,7 @@ class MainActivity : Activity() {
     companion object {
         const val UA = "Mozilla/5.0 (Linux; Android 9; AFTMM) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
         const val BG = 0xFF070914.toInt()
+        private const val SECRET = "bd14391347c0bdb2aaa08383ad98f77f77f91985b22751a7"   // la misma clave del servidor de licencias
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -283,6 +289,54 @@ class MainActivity : Activity() {
 
     // ------------------------------------------------------------ Puente JS
     inner class Bridge {
+        /** ID del equipo: CAGWP-XXXXX-XXXXX-XXXXX-XXXXX */
+        @JavascriptInterface
+        fun licId(salt: String): String {
+            val aid = Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID) ?: ""
+            val h = hex(MessageDigest.getInstance("SHA-256").digest((aid + salt).toByteArray())).uppercase()
+            return "CAGWP-" + h.substring(0, 20).chunked(5).joinToString("-")
+        }
+
+        @JavascriptInterface
+        fun deviceName(): String = "${Build.MANUFACTURER} ${Build.MODEL} (Fire TV)"
+
+        @JavascriptInterface
+        fun sign(text: String): String {
+            val mac = Mac.getInstance("HmacSHA256")
+            mac.init(SecretKeySpec(SECRET.toByteArray(), "HmacSHA256"))
+            return hex(mac.doFinal(text.toByteArray()))
+        }
+
+        /** GET (body vacío) o POST JSON al servidor de licencias. Responde {code, text}. */
+        @JavascriptInterface
+        fun http(url: String, body: String, cbId: Int) {
+            Thread {
+                val res = JSONObject().put("code", 0).put("text", "")
+                try {
+                    val c = URL(url).openConnection() as HttpURLConnection
+                    c.connectTimeout = 10000
+                    c.readTimeout = 10000
+                    if (body.isNotEmpty()) {
+                        val bytes = body.toByteArray()
+                        c.requestMethod = "POST"
+                        c.doOutput = true
+                        c.setRequestProperty("Content-Type", "application/json")
+                        c.setFixedLengthStreamingMode(bytes.size)
+                        c.outputStream.use { it.write(bytes) }
+                    }
+                    val code = c.responseCode
+                    res.put("code", code)
+                    if (code == 200) res.put("text", c.inputStream.bufferedReader().use { it.readText() })
+                    c.disconnect()
+                } catch (e: Exception) {
+                    // sin conexión: code queda en 0
+                }
+                sendCb(cbId, res)
+            }.start()
+        }
+
+        private fun hex(b: ByteArray): String = b.joinToString("") { "%02x".format(it) }
+
         @JavascriptInterface
         fun play(url: String, ref: String, ua: String, fmt: String) {
             runOnUiThread { doPlay(url, ref, ua, fmt) }

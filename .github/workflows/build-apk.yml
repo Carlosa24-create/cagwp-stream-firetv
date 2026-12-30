@@ -23,8 +23,6 @@ jobs:
 
       - name: Instalar Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          packages: platform-tools
 
       - name: Instalar Gradle
         uses: gradle/actions/setup-gradle@v4

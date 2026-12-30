@@ -11,8 +11,8 @@ android {
         applicationId = "com.cagwp.stream"
         minSdk = 25          // Fire OS 6 (Android 7.1) o superior: Fire TV Stick / Cube / Omni
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
 
     signingConfigs {

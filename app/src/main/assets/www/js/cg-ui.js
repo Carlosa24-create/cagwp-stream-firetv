@@ -99,7 +99,7 @@
     if (!CG.isStr(j.name)) return 'La skin necesita el campo name.';
     if (S.userSkins.length >= 8) return 'Máximo 8 skins personalizadas. Elimina alguna primero.';
     S.userSkins.push(j); CG.reg.write('skins', S.userSkins); CG.rebuildSkins();
-    S.pend.skin = S.skins.length - 1;
+    S.pend.skin = S.builtin.length + S.userSkins.length - 1;
     return 'Skin agregada: ' + j.name + '. Pulsa Aplicar y guardar.';
   };
 
@@ -293,7 +293,7 @@
   };
   CG.buildRows = function () {
     S.menuRows = CG.makeRows(S.menuRowsG, 70, 210, 760, 62, 12, 3, false);
-    S.setRows = CG.makeRows(S.setRowsG, 70, 215, 880, 52, 4, 12, true);
+    S.setRows = CG.makeRows(S.setRowsG, 70, 215, 880, 52, 4, 13, true);
     S.trkRows = CG.makeRows(S.trkG, 1220, 240, 600, 54, 8, 8, false);
     S.setTh = {};
     var tp = { live: [980, 215, 270, 135], movies: [1270, 215, 270, 99], series: [1560, 215, 270, 99], catchup: [1270, 330, 270, 99], guide: [1560, 330, 270, 99], lists: [980, 366, 270, 58] };
@@ -402,7 +402,7 @@
   };
   CG.deleteSkin = function () {
     var i = S.pend.skin;
-    if (i < S.builtin.length) { S.setMsg = 'Solo se pueden eliminar skins personalizadas (las incluidas en la app no).'; return; }
+    if (i < S.builtin.length || i >= S.builtin.length + S.userSkins.length) { S.setMsg = 'Solo se pueden eliminar skins personalizadas (las incluidas en la app no).'; return; }
     var nm = S.skins[i].name;
     S.userSkins.splice(i - S.builtin.length, 1);
     CG.reg.write('skins', S.userSkins); CG.rebuildSkins();
@@ -415,7 +415,7 @@
     var e = CG.effective(S.pend);
     var j = { name: nm, author: 'Usuario', background: e.bg, backgroundLists: e.bgl, accent: '#' + e.acc, panel: e.panel, cards: e.cards };
     S.userSkins.push(j); CG.reg.write('skins', S.userSkins); CG.rebuildSkins();
-    S.pend.skin = S.skins.length - 1;
+    S.pend.skin = S.builtin.length + S.userSkins.length - 1;
     S.setMsg = 'Skin creada: ' + nm + '. Pulsa Aplicar y guardar en Ajustes.';
   };
   CG.startSkin = function (u) {
